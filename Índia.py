@@ -46,63 +46,80 @@ def banner_india():
     box_lines(lines)
     time.sleep(0.8)
 
-# ========= BAN PERMANENTE ========= #
-def ban_permanente():
+# ========= BAM PERMANENTE ========= #
+def bam_permanente():
     banner_india()
-    num = input(LILAS + "Digite o número para REPORTAR PERMANENTE: " + RESET)
+    num = input(LILAS + "Digite o número para BAM PERMANENTE: " + RESET).strip()
     loading()
-    banidos_permanente.append(num)
-    print(LILAS + f"\nNúmero {num} reportado com sucesso!" + RESET)
-    print("Caso o banimento não ocorra no período de 12 a 20 horas, solicite novamente.")
+    if num:
+        banidos_permanente.append(num)
+        print(LILAS + f"\nNúmero {num} BAM permanente reportado com sucesso!" + RESET)
+        print("Caso o banimento não ocorra no período de 12 a 20 horas, solicite novamente.")
+    else:
+        print(LILAS + "\nNenhum número digitado. Nada foi feito." + RESET)
     input("\nAperte ENTER para voltar ao menu...")
 
-# ========= BAN TEMPORÁRIA ========= #
-def ban_temporaria():
+# ========= BAM TEMPORÁRIO ========= #
+def bam_temporaria():
     banner_india()
-    num = input(LILAS + "Digite o número para REPORTAR TEMPORÁRIO: " + RESET)
+    num = input(LILAS + "Digite o número para BAM TEMPORÁRIO: " + RESET).strip()
     loading()
-    banidos_temp.append(num)
-    print(LILAS + f"\nNúmero {num} reportado com sucesso!" + RESET)
-    print("Caso o banimento não ocorra no período de 12 a 20 horas, solicite novamente.")
+    if num:
+        banidos_temp.append(num)
+        print(LILAS + f"\nNúmero {num} BAM temporário reportado com sucesso!" + RESET)
+        print("Caso o banimento não ocorra no período de 12 a 20 horas, solicite novamente.")
+    else:
+        print(LILAS + "\nNenhum número digitado. Nada foi feito." + RESET)
     input("\nAperte ENTER para voltar ao menu...")
 
-# ========= UNBAN PERMANENTE ========= #
-def unban_permanente():
+# ========= REMOVER BAM PERMANENTE ========= #
+def remover_bam_permanente():
     banner_india()
-    num = input(LILAS + "Número para remover do REPORTADO PERMANENTE: " + RESET)
+    num = input(LILAS + "Número para remover do BAM PERMANENTE: " + RESET).strip()
     loading()
     if num in banidos_permanente:
         banidos_permanente.remove(num)
-        print(LILAS + f"\nNúmero {num} removido da lista permanente!" + RESET)
+        print(LILAS + f"\nNúmero {num} removido do BAM permanente!" + RESET)
     else:
-        print(LILAS + "\nNúmero não encontrado." + RESET)
+        print(LILAS + "\nNúmero não encontrado na lista de BAM permanente." + RESET)
     input("\nAperte ENTER para voltar ao menu...")
 
-# ========= UNBAN TEMPORÁRIA ========= #
-def unban_temporaria():
+# ========= REMOVER BAM TEMPORÁRIO ========= #
+def remover_bam_temporario():
     banner_india()
-    num = input(LILAS + "Número para remover do REPORTADO TEMPORÁRIO: " + RESET)
+    num = input(LILAS + "Número para remover do BAM TEMPORÁRIO: " + RESET).strip()
     loading()
     if num in banidos_temp:
         banidos_temp.remove(num)
-        print(LILAS + f"\nNúmero {num} removido da lista temporária!" + RESET)
+        print(LILAS + f"\nNúmero {num} removido do BAM temporário!" + RESET)
     else:
-        print(LILAS + "\nNúmero não encontrado." + RESET)
+        print(LILAS + "\nNúmero não encontrado na lista de BAM temporário." + RESET)
     input("\nAperte ENTER para voltar ao menu...")
 
-# ========= VER NÚMEROS BANIDOS ========= #
-def ver_banidos():
+# ========= VER BAM ========= #
+def ver_bam():
     banner_india()
     lines = [
         "",
-        "REPORTADOS PERMANENTES:",
+        "BAMS PERMANENTES:",
         ", ".join(banidos_permanente) if banidos_permanente else "Nenhum",
         "",
-        "REPORTADOS TEMPORÁRIOS:",
+        "BAMS TEMPORÁRIOS:",
         ", ".join(banidos_temp) if banidos_temp else "Nenhum",
         ""
     ]
     box_lines(lines)
+    input("\nAperte ENTER para voltar ao menu...")
+
+# ========= NOVA FUNÇÃO: CONTATO COM A CRIADORA ========= #
+def contato_criadora():
+    banner_india()
+    print(LILAS + "Abrindo WhatsApp da criadora..." + RESET)
+    loading()
+
+    # Abre o WhatsApp com o número informado
+    os.system("xdg-open 'https://wa.me/5511976136277'")
+
     input("\nAperte ENTER para voltar ao menu...")
 
 # ========= MENU PRINCIPAL ========= #
@@ -110,34 +127,37 @@ def menu():
     while True:
         banner_india()
         lines = [
-            "1 - Reportar Permanente",
-            "2 - Reportar Temporária",
-            "3 - Remover Permanente",
-            "4 - Remover Temporária",
-            "5 - Ver números reportados",
-            "6 - Exit"
+            "1 - BAM Permanente",
+            "2 - BAM Temporária",
+            "3 - Remover BAM Permanente",
+            "4 - Remover BAM Temporária",
+            "5 - Ver BAMs",
+            "6 - Entrar em contato com a criadora",
+            "7 - Exit"
         ]
         box_lines(lines)
 
-        op = input(LILAS + "\nEscolha uma opção: " + RESET)
+        op = input(LILAS + "\nEscolha uma opção: " + RESET).strip()
 
         if op == "1":
-            ban_permanente()
+            bam_permanente()
         elif op == "2":
-            ban_temporaria()
+            bam_temporaria()
         elif op == "3":
-            unban_permanente()
+            remover_bam_permanente()
         elif op == "4":
-            unban_temporaria()
+            remover_bam_temporario()
         elif op == "5":
-            ver_banidos()
+            ver_bam()
         elif op == "6":
+            contato_criadora()
+        elif op == "7":
             clear()
             print(LILAS + "Saindo..." + RESET)
             break
         else:
             print(LILAS + "\nOpção inválida!" + RESET)
-            input("\nAperte ENTER para continuar...")  # <<< CORREÇÃO AQUI!
+            input("\nAperte ENTER para continuar...")
 
 # ========= START ========= #
 menu()
