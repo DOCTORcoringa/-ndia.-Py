@@ -36,7 +36,7 @@ def banner_india():
         "   ██ ███╗   ██╗██████╗ ██╗ █████╗ ",
         "   ██ ████╗  ██║██╔══██╗██║██╔══██╗",
         "   ██ ██╔██╗ ██║██║  ██║██║███████║",
-        "   ██ ██║╚██╗██║██║  ██║██║██╔══██║",
+        "   ██ ██╔██╗██║██║  ██║██║██╔══██║",
         "   ██ ██║ ╚████║██████╔╝██║██║  ██║",
         "   ╚═╝╚═╝  ╚═══╝╚═════╝ ╚═╝╚═╝  ╚═╝",
         "",
@@ -49,31 +49,31 @@ def banner_india():
 # ========= BAN PERMANENTE ========= #
 def ban_permanente():
     banner_india()
-    num = input(LILAS + "Digite o número para BAN PERMANENTE: " + RESET)
+    num = input(LILAS + "Digite o número para REPORTAR PERMANENTE: " + RESET)
     loading()
     banidos_permanente.append(num)
-    print(LILAS + f"\nNúmero {num} BANIDO permanentemente com sucesso!" + RESET)
-    print("Caso não ocorra o ban imediato, tentar novamente em 12 a 20 horas.")
+    print(LILAS + f"\nNúmero {num} reportado com sucesso!" + RESET)
+    print("Caso o banimento não ocorra no período de 12 a 20 horas, solicite novamente.")
     input("\nAperte ENTER para voltar ao menu...")
 
 # ========= BAN TEMPORÁRIA ========= #
 def ban_temporaria():
     banner_india()
-    num = input(LILAS + "Digite o número para BAN TEMPORÁRIA: " + RESET)
+    num = input(LILAS + "Digite o número para REPORTAR TEMPORÁRIO: " + RESET)
     loading()
     banidos_temp.append(num)
-    print(LILAS + f"\nNúmero {num} BANIDO temporariamente com sucesso!" + RESET)
-    print("Caso não ocorra o ban imediato, tentar novamente em 12 a 20 horas.")
+    print(LILAS + f"\nNúmero {num} reportado com sucesso!" + RESET)
+    print("Caso o banimento não ocorra no período de 12 a 20 horas, solicite novamente.")
     input("\nAperte ENTER para voltar ao menu...")
 
 # ========= UNBAN PERMANENTE ========= #
 def unban_permanente():
     banner_india()
-    num = input(LILAS + "Número para remover do BAN PERMANENTE: " + RESET)
+    num = input(LILAS + "Número para remover do REPORTADO PERMANENTE: " + RESET)
     loading()
     if num in banidos_permanente:
         banidos_permanente.remove(num)
-        print(LILAS + f"\nNúmero {num} removido do ban permanente!" + RESET)
+        print(LILAS + f"\nNúmero {num} removido da lista permanente!" + RESET)
     else:
         print(LILAS + "\nNúmero não encontrado." + RESET)
     input("\nAperte ENTER para voltar ao menu...")
@@ -81,11 +81,11 @@ def unban_permanente():
 # ========= UNBAN TEMPORÁRIA ========= #
 def unban_temporaria():
     banner_india()
-    num = input(LILAS + "Número para remover do BAN TEMPORÁRIO: " + RESET)
+    num = input(LILAS + "Número para remover do REPORTADO TEMPORÁRIO: " + RESET)
     loading()
     if num in banidos_temp:
         banidos_temp.remove(num)
-        print(LILAS + f"\nNúmero {num} removido do ban temporário!" + RESET)
+        print(LILAS + f"\nNúmero {num} removido da lista temporária!" + RESET)
     else:
         print(LILAS + "\nNúmero não encontrado." + RESET)
     input("\nAperte ENTER para voltar ao menu...")
@@ -95,10 +95,10 @@ def ver_banidos():
     banner_india()
     lines = [
         "",
-        "BANIDOS PERMANENTES:",
+        "REPORTADOS PERMANENTES:",
         ", ".join(banidos_permanente) if banidos_permanente else "Nenhum",
         "",
-        "BANIDOS TEMPORÁRIOS:",
+        "REPORTADOS TEMPORÁRIOS:",
         ", ".join(banidos_temp) if banidos_temp else "Nenhum",
         ""
     ]
@@ -110,11 +110,11 @@ def menu():
     while True:
         banner_india()
         lines = [
-            "1 - Ban Permanente",
-            "2 - Ban Temporária",
-            "3 - UnBan Permanente",
-            "4 - UnBan Temporária",
-            "5 - Ver números banidos",
+            "1 - Reportar Permanente",
+            "2 - Reportar Temporária",
+            "3 - Remover Permanente",
+            "4 - Remover Temporária",
+            "5 - Ver números reportados",
             "6 - Exit"
         ]
         box_lines(lines)
@@ -137,7 +137,7 @@ def menu():
             break
         else:
             print(LILAS + "\nOpção inválida!" + RESET)
-            time.sleep(1)
+            input("\nAperte ENTER para continuar...")  # <<< CORREÇÃO AQUI!
 
 # ========= START ========= #
 menu()
